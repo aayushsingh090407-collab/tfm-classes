@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TENSION FREE MATHEMATICS CLASSES</title>
+<meta name="theme-color" content="#0b1f4d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f4d;--blue:#1565b8;--gold:#f6d21f;--bg:#f3f6fb;--line:#dbe3f0}
+*{box-sizing:border-box;margin:0}
+body{font-family:Mukta,sans-serif;background:var(--bg);color:var(--navy)}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px}
+#login{min-height:100vh;background:var(--navy);display:grid;place-items:center;padding:20px}
+.box{background:#fff;border-radius:20px;padding:24px;width:100%;max-width:380px;text-align:center;border-bottom:6px solid var(--gold)}
+.box img{width:150px}
+h1{font-size:1.25rem;line-height:1.3}
+.btn{display:block;width:100%;padding:12px;margin-top:10px;background:var(--navy);color:#fff;font-weight:600}
+.btn.alt{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.warn{background:#fff6cc;padding:8px 12px;border-radius:8px;margin:12px 0;font-size:.9rem}
+header{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;padding:10px 14px;position:sticky;top:0}
+header img{width:44px;border-radius:50%}
+header b{flex:1;font-size:.95rem;line-height:1.2}
+header button{background:#ffffff22;color:#fff;padding:6px 12px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid var(--line)}
+nav button{flex:1;background:none;padding:12px 4px;color:#66728c;font-weight:600}
+nav button.on{color:var(--navy);box-shadow:inset 0 3px var(--blue)}
+main{padding:16px 16px 90px;max-width:1000px}
+h2{margin-bottom:12px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:var(--navy)}
+.card strong{display:block;font-size:1.7rem}
+button.card{border-top:5px solid var(--blue);font-weight:600}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-bottom:12px}
+@media(min-width:800px){
+nav{top:64px;right:auto;width:210px;flex-direction:column;justify-content:flex-start;border-right:1px solid var(--line)}
+nav button{flex:0;text-align:left;padding:14px 20px}
+main{margin-left:210px;padding:24px}
+header{height:64px;z-index:2}}
+</style>
+</head>
+<body>
+<section id="login">
+ <div class="box">
+  <img src="logo.jpg" alt="Coaching logo">
+  <h1>TENSION FREE MATHEMATICS CLASSES</h1>
+  <p>Hemra, Begusarai</p>
+  <p class="warn">यह अभी सिर्फ Design Preview है। असली Login Firebase जोड़ने के बाद चालू होगा।</p>
+  <button class="btn" onclick="openApp('admin')">Admin Screen देखें</button>
+  <button class="btn alt" onclick="openApp('student')">Student Screen देखें</button>
+ </div>
+</section>
+<div id="app" hidden>
+ <header><img src="logo.jpg" alt=""><b>TENSION FREE MATHEMATICS CLASSES</b><button onclick="location.reload()">बाहर</button></header>
+ <nav id="nav"></nav>
+ <main id="main"></main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const classes=['11th Hindi Medium','11th English Medium','12th Hindi Medium','12th English Medium'];
+const batches=['2025-26','2026-27','2027-28'];
+const cards=list=>'<div class="grid">'+list.map(([t,v])=>`<div class="card">${t}<strong>${v}</strong></div>`).join('')+'</div>';
+const folders=(list,fn)=>'<div class="grid">'+list.map(n=>`<button class="card" onclick="${fn}('${n}')">📁 ${n}</button>`).join('')+'</div>';
+const empty=t=>`<div class="card">${t}</div>`;
+const pages={
+ admin:{
+  Dashboard:()=>'<h2>Admin Dashboard</h2>'+cards([['Total Students','—'],['Active Students','—'],['Completed','—'],['आज के Admission','—'],['Fee Collection','₹ —'],['Pending Fees','₹ —']]),
+  Students:()=>'<h2>All Students</h2><input placeholder="नाम या Student ID खोजें">'+empty('अभी कोई Student नहीं है। Admission Form अगले Steps में जुड़ेगा।'),
+  Folders:()=>'<h2>Main Folders</h2>'+folders(['All Students',...classes.map(c=>'Class '+c),'Study Material & Information'],'openFolder'),
+  More:()=>'<h2>बाकी Features</h2>'+['Fees और WhatsApp Reminder','Attendance','Batch Management','Notice Board','Reports'].map(t=>empty(t+' (जल्द जुड़ेगा)')).join('<br>')
+ },
+ student:{
+  Profile:()=>'<h2>मेरा Profile</h2>'+cards([['Student ID','—'],['Class','—'],['Batch','—']]),
+  Fees:()=>'<h2>मेरी Fees</h2>'+cards([['Total Fee','₹ —'],['Paid','₹ —'],['Due','₹ —']]),
+  Attendance:()=>'<h2>मेरी Attendance</h2>'+empty('अभी कोई Record नहीं है।'),
+  Material:()=>'<h2>Study Material</h2>'+empty('आपकी Class के Notes यहाँ दिखेंगे।')
+ }
+};
+let role;
+function show(name){
+ $('main').innerHTML=pages[role][name]();
+ [...$('nav').children].forEach(b=>b.classList.toggle('on',b.textContent===name));
+}
+function openApp(r){
+ role=r;$('login').hidden=true;$('app').hidden=false;
+ $('nav').innerHTML=Object.keys(pages[r]).map(n=>`<button onclick="show('${n}')">${n}</button>`).join('');
+ show(Object.keys(pages[r])[0]);
+}
+function openFolder(n){
+ if(n==='All Students')return show('Students');
+ const study=n.startsWith('Study');
+ $('main').innerHTML=`<h2>${n}</h2>`+(study?folders(classes,'openMaterial'):folders(batches.map(b=>b+' Batch'),'openMaterial'));
+}
+function openMaterial(n){$('main').innerHTML=`<h2>${n}</h2>`+empty('यह Folder अभी खाली है।')}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
