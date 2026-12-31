@@ -42,7 +42,7 @@ const paint=()=>nav.querySelectorAll('button').forEach(b=>b.dataset.icon=icons[b
 new MutationObserver(paint).observe(nav,{childList:true});
 paint();
 document.querySelector('#login .warn')?.remove();
-document.getElementById('form').insertAdjacentHTML('afterend','<button type="button" id="forgot" style="background:none;color:#1d4ed8;font-weight:600;padding:12px">Password भूल गए?</button>');
+document.getElementById('form').insertAdjacentHTML('afterend','<button type="button" id="forgot" style="background:none;color:#1d4ed8;font-weight:600;padding:12px">Forget Password?</button>');
 
 document.getElementById('forgot').onclick=async()=>{
  const id=document.getElementById('email').value.trim(),msg=document.getElementById('msg');
