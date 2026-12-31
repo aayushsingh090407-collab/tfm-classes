@@ -55,3 +55,48 @@ document.getElementById('forgot').onclick=async()=>{
   msg.textContent='अगर यह Admin Email सही है, तो reset link भेज दिया गया है। Spam folder भी देखें।';
  }catch(err){msg.textContent='Link नहीं भेजा जा सका। ('+err.code+')'}
 };
+{
+const style=`
+.hero{background:linear-gradient(120deg,#0a1a44,#1d4ed8,#7c3aed,#0a1a44);background-size:300% 300%;animation:flow 8s ease infinite;color:#fff;border-radius:24px;padding:20px;margin-bottom:16px;box-shadow:0 14px 30px #1d4ed855}
+.hero b{display:block;font-size:1.6rem;font-weight:800}
+#login{position:relative;overflow:hidden}
+.box{position:relative;z-index:1}
+.sym{position:absolute;color:#ffffff30;font-weight:800;pointer-events:none;animation:float 6s ease-in-out infinite alternate}
+.box img{animation:float 3s ease-in-out infinite alternate}
+@keyframes flow{50%{background-position:100% 50%}}
+@keyframes float{to{transform:translateY(-14px) rotate(8deg)}}
+body.dark{background:#070d1f;color:#e8eeff}
+body.dark .card:not(.grid>.card:has(>strong)),body.dark nav{background:#121c38;color:#e8eeff}
+body.dark input,body.dark select,body.dark textarea{background:#0e1730;color:#e8eeff;border-color:#2b3a66!important}
+body.dark .box,body.dark .warn{background:#fff;color:#0a1a44}
+body.dark .box input{background:#fff;color:#0a1a44}
+body.dark .warn{background:#fff3c4}
+body.dark nav button{color:#aab8e0}
+body.dark a{color:#8db4ff}
+`;
+document.head.insertAdjacentHTML('beforeend','<style>'+style+'</style>');
+
+const login=document.getElementById('login');
+['π','√','∑','∞','÷','×','∫','x²','θ','%'].forEach((s,i)=>login.insertAdjacentHTML('beforeend',`<span class="sym" style="left:${(i*37)%90}%;top:${(i*53)%90}%;font-size:${1.8+i%3}rem;animation-delay:-${i}s">${s}</span>`));
+
+const out=document.getElementById('out');
+out.insertAdjacentHTML('beforebegin','<button id="mode" aria-label="Dark mode">🌙</button>');
+const mode=document.getElementById('mode');
+const setDark=on=>{document.body.classList.toggle('dark',on);mode.textContent=on?'☀️':'🌙'};
+try{setDark(localStorage.getItem('dark')==='1')}catch{}
+mode.onclick=()=>{const on=!document.body.classList.contains('dark');setDark(on);try{localStorage.setItem('dark',on?'1':'0')}catch{}};
+
+const main=document.getElementById('main');
+new MutationObserver(()=>{
+ const h=main.querySelector(':scope>h2');
+ if(!h||h.textContent!=='Admin Dashboard'||main.querySelector('.hero'))return;
+ const hour=new Date().getHours(),hello=hour<12?'Good Morning ☀️':hour<17?'Good Afternoon 🌤️':'Good Evening 🌙';
+ main.insertAdjacentHTML('afterbegin',`<div class="hero"><b>${hello}</b>TENSION FREE MATHEMATICS CLASSES<br><small>${new Date().toLocaleDateString('hi-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</small></div>`);
+ main.querySelectorAll('.card strong').forEach(el=>{
+  const m=el.textContent.match(/^(₹?)(\d+)$/);
+  if(!m)return;
+  let n=0;const end=Number(m[2]),step=Math.max(1,Math.ceil(end/30));
+  const t=setInterval(()=>{n=Math.min(end,n+step);el.textContent=m[1]+n.toLocaleString('en-IN');if(n>=end)clearInterval(t)},25);
+ });
+}).observe(main,{childList:true});
+}
