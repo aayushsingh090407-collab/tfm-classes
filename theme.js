@@ -41,3 +41,17 @@ const nav=document.getElementById('nav');
 const paint=()=>nav.querySelectorAll('button').forEach(b=>b.dataset.icon=icons[b.textContent]||'•');
 new MutationObserver(paint).observe(nav,{childList:true});
 paint();
+document.querySelector('#login .warn')?.remove();
+document.getElementById('form').insertAdjacentHTML('afterend','<button type="button" id="forgot" style="background:none;color:#1d4ed8;font-weight:600;padding:12px">Password भूल गए?</button>');
+
+document.getElementById('forgot').onclick=async()=>{
+ const id=document.getElementById('email').value.trim(),msg=document.getElementById('msg');
+ if(!id){msg.textContent='पहले अपना Email या Student ID लिखें।';return}
+ if(!id.includes('@')){msg.textContent='नया Password पाने के लिए Coaching में Sir से संपर्क करें।';return}
+ try{
+  const {getApp}=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+  const {getAuth,sendPasswordResetEmail}=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+  await sendPasswordResetEmail(getAuth(getApp()),id);
+  msg.textContent='अगर यह Admin Email सही है, तो reset link भेज दिया गया है। Spam folder भी देखें।';
+ }catch(err){msg.textContent='Link नहीं भेजा जा सका। ('+err.code+')'}
+};
