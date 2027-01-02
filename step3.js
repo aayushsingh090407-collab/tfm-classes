@@ -47,7 +47,7 @@ window.admit=async e=>{
  if(v.due>0&&!v.dueDate)return alert('अगली Due Date भरें।');
  btn.disabled=true;btn.textContent='Save हो रहा है...';
  try{
-  await load();
+  await load(v.mobile);
   if(list.some(s=>s.name.toLowerCase()===v.name.toLowerCase()&&s.mobile===v.mobile))throw new Error('यह Student पहले से मौजूद है।');
   const chars='abcdefghjkmnpqrstuvwxyz23456789';
   const password=Array.from(crypto.getRandomValues(new Uint32Array(8)),n=>chars[n%chars.length]).join('');
