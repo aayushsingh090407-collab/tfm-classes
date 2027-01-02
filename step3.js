@@ -16,7 +16,7 @@ const rows=a=>a.length?a.map(row).join('<br>'):empty('अभी कोई Studen
 const options=a=>a.map(x=>`<option>${x}</option>`).join('');
 const input=(name,label,extra='')=>`<input name="${name}" placeholder="${label}" required ${extra}>`;
 
-async function load(){list=(await getDocs(collection(db,'students'))).docs.map(d=>d.data())}
+async function load(mobile){list=mobile?(await getDocs(query(collection(db,'students'),where('mobile','==',mobile)))).docs.map(d=>d.data()):[]}
 
 pages.admin.Dashboard=()=>'<h2>Admin Dashboard</h2>'+cards([['Total Students',list.length],['Active Students',list.filter(s=>s.status==='Active').length],['Completed',list.filter(s=>s.status==='Completed').length],['आज के Admission',list.filter(s=>s.admissionDate===today()).length],['Fee Collection','₹'+sum('paidFee')],['Pending Fees','₹'+sum('due')]]);
 
