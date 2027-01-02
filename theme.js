@@ -100,3 +100,18 @@ new MutationObserver(()=>{
  });
 }).observe(main,{childList:true});
 }
+{
+const input=document.getElementById('pass'),wrap=document.createElement('div');
+wrap.style.position='relative';
+input.before(wrap);
+wrap.append(input);
+input.style.paddingRight='56px';
+wrap.insertAdjacentHTML('beforeend','<button type="button" aria-label="Password दिखाएँ" style="position:absolute;right:6px;top:0;bottom:12px;width:46px;background:none;font-size:1.3rem">👁️</button>');
+const eye=wrap.lastElementChild;
+eye.onclick=()=>{
+ const show=input.type==='password';
+ input.type=show?'text':'password';
+ eye.textContent=show?'🙈':'👁️';
+ eye.setAttribute('aria-label',show?'Password छिपाएँ':'Password दिखाएँ');
+};
+}
