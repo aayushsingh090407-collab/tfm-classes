@@ -115,3 +115,14 @@ eye.onclick=()=>{
  eye.setAttribute('aria-label',show?'Password छिपाएँ':'Password दिखाएँ');
 };
 }
+{
+const input=document.getElementById('pass'),eye=input.parentElement.querySelector('button');
+const icon=off=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>${off?'<path d="M4 4l16 16"/>':''}</svg>`;
+eye.innerHTML=icon(true);
+eye.onclick=()=>{
+ const show=input.type==='password';
+ input.type=show?'text':'password';
+ eye.innerHTML=icon(!show);
+ eye.setAttribute('aria-label',show?'Password छिपाएँ':'Password दिखाएँ');
+};
+}
