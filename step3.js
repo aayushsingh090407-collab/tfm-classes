@@ -1,6 +1,6 @@
 import {initializeApp,getApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {getAuth,initializeAuth,inMemoryPersistence,createUserWithEmailAndPassword,onAuthStateChanged,signOut,deleteUser} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {getFirestore,collection,doc,getDocs,writeBatch,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import {getFirestore,collection,doc,getDocs,writeBatch,serverTimestamp,query,where} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const app=getApp(),auth=getAuth(app),db=getFirestore(app);
 const second=initializeAuth(initializeApp(app.options,'second'),{persistence:inMemoryPersistence});
