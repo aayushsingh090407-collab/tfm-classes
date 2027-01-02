@@ -14,7 +14,7 @@ async function loadBatches(){
  batches.splice(0,batches.length,...names);
 }
 onAuthStateChanged(getAuth(getApp()),user=>{
- if(user&&user.uid==='7bGO1FknjkUgZZ8xGMnQ8J5dfbF2')loadBatches().catch(err=>alert(err.message));
+ if(user&&['7bGO1FknjkUgZZ8xGMnQ8J5dfbF2','Viac1oX9G1SCIPS2gy1QCbkPgTS2'].includes(user.uid))loadBatches().catch(err=>alert(err.message));
 });
 
 window.openBatches=async()=>{
