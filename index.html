@@ -112,8 +112,7 @@ onAuthStateChanged(auth,async user=>{
  if(!user)return;
   if(![ADMIN,'Viac1oX9G1SCIPS2gy1QCbkPgTS2'].includes(user.uid)){await signOut(auth);$('msg').textContent='यह Admin account नहीं है।';return}
  $('msg').textContent='';$('pass').value='';openApp('admin');
- try{total=(await getDocs(collection(db,'students'))).size;show('Dashboard')}
- catch(err){alert('Database नहीं खुला: '+err.code+'। Firestore Rules में Publish दबाएँ।')}
+ 
 });
 </script>
  <script type="module" src="step3.js"></script>
