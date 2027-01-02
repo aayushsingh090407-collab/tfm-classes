@@ -84,7 +84,7 @@ window.openBatch=(cls,medium,b)=>{
 };
 
 onAuthStateChanged(auth,async user=>{
- if(!user||user.uid!=='7bGO1FknjkUgZZ8xGMnQ8J5dfbF2')return;
+ if(!user||!['7bGO1FknjkUgZZ8xGMnQ8J5dfbF2','Viac1oX9G1SCIPS2gy1QCbkPgTS2'].includes(user.uid))return;
  try{await load();show(current)}catch(err){alert('Data नहीं खुला: '+err.code)}
 });
 $('nav').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')current=e.target.textContent});
