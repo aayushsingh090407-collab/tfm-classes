@@ -110,7 +110,7 @@ $('form').onsubmit=async e=>{
 $('out').onclick=async()=>{await signOut(auth);location.reload()};
 onAuthStateChanged(auth,async user=>{
  if(!user)return;
- if(user.uid!==ADMIN){await signOut(auth);$('msg').textContent='यह Admin account नहीं है।';return}
+  if(![ADMIN,'Viac1oX9G1SCIPS2gy1QCbkPgTS2'].includes(user.uid)){await signOut(auth);$('msg').textContent='यह Admin account नहीं है।';return}
  $('msg').textContent='';$('pass').value='';openApp('admin');
  try{total=(await getDocs(collection(db,'students'))).size;show('Dashboard')}
  catch(err){alert('Database नहीं खुला: '+err.code+'। Firestore Rules में Publish दबाएँ।')}
